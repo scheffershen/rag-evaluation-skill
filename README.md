@@ -40,8 +40,8 @@ The directory must contain `SKILL.md` at its root. Keep the `references/` direct
 ## First use in a real repository
 
 1. Read `SKILL.md`, then `references/error-analysis.md` before choosing any metric or building any dashboard.
-2. This copy already includes one repository-specific adapter — `references/yt-harness-implementation.md` — grounding the general methodology in this repo's own evaluation harness (`python/yt`). Read it when working with that harness specifically.
-3. When applying this skill to a different evaluation pipeline, create a new adapter at `references/<your-harness>-implementation.md` the same way: record the CLI surface, the scoring functions and what they actually match against, the dataset schema, secret/config loading behavior, and known gotchas — verified directly against source, not assumed from a README.
+2. This copy already includes one repository-specific adapter, `references/yt-harness-implementation.md`, grounding the general methodology in this repo's own evaluation harness (`python/yt`). Read it when working with that harness specifically.
+3. When applying this skill to a different evaluation pipeline, create a new adapter at `references/<your-harness>-implementation.md` the same way: record the CLI surface, the scoring functions and what they actually match against, the dataset schema, secret/config loading behavior, and known gotchas, verified directly against source, not assumed from a README.
 4. For any accuracy question, diagnose in this order:
 
    ```text
@@ -53,7 +53,7 @@ The directory must contain `SKILL.md` at its root. Keep the `references/` direct
      → decide readiness against evaluation gates, not vibes
    ```
 
-5. Never fix a generation-layer failure and a retrieval-layer failure with the same generic prompt tweak — confirm which layer actually failed first.
+5. Never fix a generation-layer failure and a retrieval-layer failure with the same generic prompt tweak. Confirm which layer actually failed first.
 
 Do not put company paths, corpus specifics, or question IDs into the portable reference files. Keep those details in the implementation adapter.
 
@@ -123,4 +123,4 @@ When the harness changes, update `references/<your-harness>-implementation.md` w
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

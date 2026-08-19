@@ -1,6 +1,6 @@
 ---
 name: rag-evaluation
-description: "Use when evaluating, benchmarking, or auditing a retrieval-augmented generation (RAG) system or its evaluation pipeline: measuring retrieval quality (Recall@k, Precision@k, MRR, NDCG@k), building or auditing an eval dataset, evaluating answer faithfulness/relevance, designing or validating an LLM judge, tuning chunking or embeddings with evidence instead of guesses, auditing whether existing evals are trustworthy, or reviewing a RAG codebase for production readiness (scalability, reliability, security, cost). Trigger this whenever the user asks whether a RAG system's answers/evals can be trusted, wants metrics for retrieval or generation quality, is inheriting an eval pipeline and unsure if it's any good, or is about to ship a RAG feature and wants to know what's missing — even if they don't use the words \"evaluation\" or \"RAG\" explicitly."
+description: "Use when evaluating, benchmarking, or auditing a retrieval-augmented generation (RAG) system or its evaluation pipeline: measuring retrieval quality (Recall@k, Precision@k, MRR, NDCG@k), building or auditing an eval dataset, evaluating answer faithfulness/relevance, designing or validating an LLM judge, tuning chunking or embeddings with evidence instead of guesses, auditing whether existing evals are trustworthy, or reviewing a RAG codebase for production readiness (scalability, reliability, security, cost). Trigger this whenever the user asks whether a RAG system's answers/evals can be trusted, wants metrics for retrieval or generation quality, is inheriting an eval pipeline and unsure if it's any good, or is about to ship a RAG feature and wants to know what's missing, even if they don't use the words \"evaluation\" or \"RAG\" explicitly."
 ---
 
 # RAG Evaluation
@@ -13,7 +13,7 @@ This is a sibling to the `rag-engineer` skill (which covers building/architectin
 
 Before *choosing* a metric, *designing* a judge, or *building* a dashboard, read real traces. See `references/error-analysis.md`. Skipping this step is the single most common reason an eval effort produces numbers that don't correspond to anything a user actually experiences.
 
-This is a gate on **designing new evaluation**, not a tax on every use of one already built: if a validated metric and labeled dataset already exist for this question (e.g. re-running Recall@k on an established eval set after a chunking change), proceed directly — re-deriving failure categories from scratch before every routine measurement would be its own anti-pattern. Reach for error analysis when the failure modes are unknown, the existing categories look brainstormed rather than observed (see `references/error-analysis.md`), or the pipeline changed enough that old categories might no longer apply.
+This is a gate on **designing new evaluation**, not a tax on every use of one already built: if a validated metric and labeled dataset already exist for this question (e.g. re-running Recall@k on an established eval set after a chunking change), proceed directly. Re-deriving failure categories from scratch before every routine measurement would be its own anti-pattern. Reach for error analysis when the failure modes are unknown, the existing categories look brainstormed rather than observed (see `references/error-analysis.md`), or the pipeline changed enough that old categories might no longer apply.
 
 ## Diagnose in this order
 
@@ -26,7 +26,7 @@ error analysis (read traces)
   → decide readiness against evaluation gates, not vibes
 ```
 
-Never fix a generation-layer failure and a retrieval-layer failure with the same generic prompt tweak — they need different fixes, and conflating them wastes every iteration cycle spent chasing the wrong layer.
+Never fix a generation-layer failure and a retrieval-layer failure with the same generic prompt tweak. They need different fixes, and conflating them wastes every iteration cycle spent chasing the wrong layer.
 
 ## References
 
@@ -43,8 +43,8 @@ Never fix a generation-layer failure and a retrieval-layer failure with the same
 
 ## Report format, when auditing
 
-Both audit references (`eval-pipeline-audit.md`, `production-readiness-audit.md`) want findings tied to what was actually found in the artifacts inspected, ordered by impact, each with a concrete next action — not a generic checklist recited without inspection. Never mark an item present because it's plausible; confirm it in the actual code, config, traces, or labeled data.
+Both audit references (`eval-pipeline-audit.md`, `production-readiness-audit.md`) want findings tied to what was actually found in the artifacts inspected, ordered by impact, each with a concrete next action, not a generic checklist recited without inspection. Never mark an item present because it's plausible; confirm it in the actual code, config, traces, or labeled data.
 
 ## Working in this repository
 
-`references/yt-harness-implementation.md` grounds the general methodology above in this repository's actual evaluation harness (`python/yt` — the demo corpus, `eval.py`, `chunk_lab.py`, `metadata_lab.py`). Read it when working with that harness specifically; never copy its exact file paths, question IDs, or corpus specifics into an unrelated project's evaluation setup — the general reference files above are the reusable part.
+`references/yt-harness-implementation.md` grounds the general methodology above in this repository's actual evaluation harness (`python/yt`: the demo corpus, `eval.py`, `chunk_lab.py`, `metadata_lab.py`). Read it when working with that harness specifically; never copy its exact file paths, question IDs, or corpus specifics into an unrelated project's evaluation setup. The general reference files above are the reusable part.
