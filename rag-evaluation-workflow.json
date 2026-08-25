@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "RAG Evaluation: From Trace to Trustworthy Verdict",
+    "output": "rag-evaluation-workflow.html",
+    "animation": "none",
+    "quality_profile": "showcase",
+    "views": [
+      { "id": "diagnose-first", "label": "Diagnose before metrics", "focus": ["trigger", "trace_gate", "error_analysis", "separate_layers"], "note": "Read real traces first unless a validated metric and labeled dataset already answer the exact question." },
+      { "id": "measure-and-validate", "label": "Measure and validate", "focus": ["separate_layers", "retrieval_metrics", "generation_quality", "judge_validation", "readiness"], "note": "Keep retrieval, generation, and judge validity as separate evidence claims." },
+      { "id": "audit-an-inherited-pipeline", "label": "Audit inherited work", "focus": ["not_trustworthy"], "note": "Confirm findings in inspected artifacts and order the next actions by impact." }
+    ]
+  },
+  "lanes": [
+    { "id": "method", "label": "Diagnostic → measurement" },
+    { "id": "validation", "label": "Trace review + judge validation" },
+    { "id": "outcomes", "label": "Readiness + terminal outcomes", "variant": "exception" }
+  ],
+  "nodes": [
+    { "id": "trigger", "lane": "method", "col": 0, "type": "external", "label": "Trust question", "sublabel": "can we trust it?" },
+    { "id": "trace_gate", "lane": "method", "col": 1, "type": "security", "label": "Trace gate", "sublabel": "error analysis?", "tag": "conditional" },
+    { "id": "separate_layers", "lane": "method", "col": 3, "type": "backend", "label": "Split layers", "sublabel": "retrieval / generation" },
+    { "id": "retrieval_metrics", "lane": "method", "col": 5, "type": "database", "label": "Retrieval", "sublabel": "Recall@k · Precision" },
+    { "id": "error_analysis", "lane": "validation", "col": 1, "type": "backend", "label": "Error analysis", "sublabel": "read real traces" },
+    { "id": "generation_quality", "lane": "validation", "col": 3, "type": "database", "label": "Generation", "sublabel": "faithful / relevant", "tag": "retrieval sound" },
+    { "id": "judge_validation", "lane": "validation", "col": 5, "type": "security", "label": "Judge check", "sublabel": "human labels · TPR/TNR" },
+    { "id": "readiness", "lane": "outcomes", "col": 3, "type": "security", "label": "Readiness gate", "sublabel": "evaluation gates" },
+    { "id": "not_trustworthy", "lane": "outcomes", "col": 1, "type": "external", "label": "Trust fails", "sublabel": "named reason → traces", "tag": "outcome" },
+    { "id": "trustworthy_verdict", "lane": "outcomes", "col": 5, "type": "external", "label": "Trustworthy", "sublabel": "metrics + readiness", "tag": "outcome" }
+  ],
+  "edges": [
+    { "from": "trigger", "to": "trace_gate", "variant": "emphasis", "role": "main" },
+    { "from": "trace_gate", "to": "separate_layers", "label": "skip only: validated metric + labeled dataset for this question", "variant": "dashed", "role": "branch", "labelDy": -42 },
+    { "from": "trace_gate", "to": "error_analysis", "variant": "emphasis", "role": "branch", "route": "drop" },
+    { "from": "separate_layers", "to": "retrieval_metrics", "variant": "emphasis", "role": "main", "route": "straight" },
+    { "from": "retrieval_metrics", "to": "generation_quality", "label": "only after retrieval is sound", "variant": "emphasis", "role": "main", "labelDy": 40, "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "from": "generation_quality", "to": "judge_validation", "role": "main" },
+    { "from": "judge_validation", "to": "readiness", "variant": "emphasis", "role": "main", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "from": "readiness", "to": "trustworthy_verdict", "variant": "emphasis", "role": "main", "route": "straight" },
+    { "from": "readiness", "to": "not_trustworthy", "label": "fails: named reason", "variant": "security", "role": "error" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Principles to keep visible", "items": ["A single end-to-end accuracy number is not a quality signal.", "Never fix retrieval-layer and generation-layer failures with the same fix.", "Confirm, don’t assume: every audit finding traces to an inspected artifact."] },
+    { "dot": "emerald", "title": "Expandable reference groups", "items": ["Evidence: error-analysis.md; eval-dataset-construction.md. Measure: retrieval-metrics.md; generation-quality.md; chunking-optimization.md.", "Trust and audit: judge-design-and-validation.md; eval-pipeline-audit.md; production-readiness-audit.md.", "Audit outcome: inspect actual code, config, traces, and labeled data; report impact-ordered findings with concrete next actions."] },
+    { "dot": "orange", "title": "This-repo grounding · yt-harness-implementation.md", "items": ["The reference names a repository-specific harness under python/yt: eval.py, chunk_lab.py, and metadata_lab.py.", "Its offline/live/Docker distinctions and exact paths, question IDs, and corpus specifics are not portable to another project."] }
+  ]
+}
